@@ -1,12 +1,8 @@
 # Ex02 Django ORM Web Application
-## Date: 
+## Date: 10-12-2026
 
 ## AIM
 To develop a Django Application to store and retrieve data from a E-Commerce Website Database for Amazon or Flipkart using Object Relational Mapping(ORM).
-
-
-## ENTITY RELATIONSHIP DIAGRAM
-
 
 
 ## DESIGN STEPS
@@ -24,12 +20,37 @@ Enter the code for admin.py and models.py
 Execute Django admin and create details for 10 books
 
 ## PROGRAM
+```
+from django.db import models
 
+class Restaurant(models.Model):
+    name = models.CharField(max_length=100)
+    location = models.CharField(max_length=200)
+    rating = models.FloatField(default=0)
+    description = models.TextField()
+
+    def __str__(self):
+        return self.name
+
+
+class FoodItem(models.Model):
+    restaurant = models.ForeignKey(Restaurant, on_delete=models.CASCADE)
+    name = models.CharField(max_length=100)
+    price = models.FloatField()
+    category = models.CharField(max_length=100)
+
+    def __str__(self):
+        return self.name
+
+```
 
 
 ## OUTPUT
 
-Include the screenshot of your admin page.
+## OUTPUT
+
+<img width="1600" height="900" alt="image" src="https://github.com/user-attachments/assets/e58c74ff-6dee-45b6-af60-8f11923a0dd5" />
+
 
 
 ## RESULT
