@@ -24,10 +24,35 @@ Execute Django admin and create details for 10 books
 
 ## PROGRAM
 
+```
+
+models.py
+
+from django.db import models
+
+class Course(models.Model):
+    course_id = models.AutoField(primary_key=True)
+    course_name = models.CharField(max_length=100)
+    student_name = models.CharField(max_length=100)
+    email = models.EmailField()
+    duration = models.IntegerField()
+    fee = models.IntegerField()
+
+    def __str__(self):
+        return self.course_name
+
+
+admin.py
+
+
+from django.contrib import admin
+from .models import Course
+
+admin.site.register(Course)
 
 
 ## OUTPUT
-
+c:\Users\acer\OneDrive\Pictures\Screenshots\orm.png
 
 
 
